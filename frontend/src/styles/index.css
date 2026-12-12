@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. RGB triplets so Tailwind can apply opacity modifiers. */
+:root {
+  --c-ivory: 251 248 243; /* page background */
+  --c-cream: 244 238 228; /* raised surfaces, hover */
+  --c-sand: 229 219 203; /* hairline borders */
+  --c-stone: 196 184 166; /* stronger borders, disabled */
+  --c-taupe: 112 100 87; /* secondary text (AA on ivory) */
+  --c-charcoal: 42 39 36; /* primary text */
+  --c-ink: 28 26 24; /* primary buttons */
+  --c-gold: 201 169 110; /* decorative champagne gold */
+  --c-gold-deep: 128 96 48; /* gold for text and focus (AA on ivory) */
+  --c-gold-soft: 240 230 210; /* selected backgrounds */
+  --c-danger: 150 52 45;
+  --c-success: 52 102 74;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory font-sans text-[15px] leading-relaxed text-charcoal antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium tracking-tight text-ink;
+  }
+  ::selection {
+    background: rgb(var(--c-gold-soft));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-gold-deep));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-eyebrow text-gold-deep;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+  .hairline {
+    @apply border-sand;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* react-day-picker theme adjustments */
+.rdp-root {
+  --rdp-accent-color: rgb(var(--c-ink));
+  --rdp-accent-background-color: rgb(var(--c-gold-soft));
+  --rdp-day-height: 2.75rem;
+  --rdp-day-width: 2.75rem;
+  --rdp-day_button-height: 2.5rem;
+  --rdp-day_button-width: 2.5rem;
+  --rdp-today-color: rgb(var(--c-gold-deep));
+  font-family: inherit;
+}
+.rdp-root .rdp-day_button {
+  border-radius: 9999px;
+}
+.rdp-root .rdp-disabled {
+  opacity: 0.35;
+}
+.rdp-root .rdp-selected .rdp-day_button {
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-ivory));
+  border-color: rgb(var(--c-ink));
+}
